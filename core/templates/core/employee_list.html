@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Directory | Clemco ERP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        input, select, button {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        a {
+            color: #145da0;
+            text-decoration: none;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Directory</h1>
+    <p>Clemco Agro-Plant Limited</p>
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search name, employee number or job title"
+            value="{{ search }}"
+        >
+
+        <select name="status">
+            <option value="">All employment statuses</option>
+
+            {% for value, label in status_choices %}
+                <option
+                    value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}
+                >
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'employee_list' %}">Clear</a>
+
+    </form>
+
+    <p>Employees found: {{ employees|length }}</p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Employee Number</th>
+                <th>Employee Name</th>
+                <th>Job Title</th>
+                <th>Department</th>
+                <th>Site</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for employee in employees %}
+
+                <tr>
+                    <td>{{ employee.employee_number }}</td>
+
+                    <td>
+                        {{ employee.user.first_name }}
+                        {{ employee.user.last_name }}
+                    </td>
+
+                    <td>{{ employee.job_title }}</td>
+                    <td>{{ employee.department.name }}</td>
+                    <td>{{ employee.site.name }}</td>
+                    <td>{{ employee.get_employment_status_display }}</td>
+
+                    <td>
+                        <a href="{% url 'employee_detail' employee.id %}">
+                            View
+                        </a>
+                    </td>
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No employees found.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <p>
+        <a href="{% url 'dashboard' %}">Return to Dashboard</a>
+    </p>
+
+</div>
+
+</body>
+</html>

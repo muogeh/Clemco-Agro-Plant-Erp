@@ -1,0 +1,31 @@
+{% extends "receiving/base.html" %}
+
+{% block content %}
+
+<h2>Create Goods Receipt</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<p>
+    <strong>Important:</strong>
+    Saving this form creates a draft.
+    It does not update inventory until the receipt is confirmed.
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Save Draft
+    </button>
+
+    <a href="{% url 'receiving:goods_receipt_list' %}?company={{ company.pk }}">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

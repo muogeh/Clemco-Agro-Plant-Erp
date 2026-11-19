@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warehouse Stock Balances</title>
+</head>
+<body>
+<h2>Warehouse Stock Balances</h2>
+
+<a href="{% url 'inventory:dashboard' %}">Dashboard</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Product</th>
+        <th>Code</th>
+        <th>Warehouse</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Reorder Level</th>
+        <th>Status</th>
+    </tr>
+    {% for balance in balances %}
+    <tr>
+        <td>{{ balance.product.name }}</td>
+        <td>{{ balance.product.code }}</td>
+        <td>{{ balance.warehouse.name }}</td>
+        <td>{{ balance.quantity }}</td>
+        <td>{{ balance.product.get_unit_display }}</td>
+        <td>{{ balance.product.reorder_level }}</td>
+        <td>
+            {% if balance.quantity <= balance.product.reorder_level %}
+                Low Stock
+            {% else %}
+                Available
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No stock balances recorded.</td></tr>
+    {% endfor %}
+</table>
+</body>
+</html>

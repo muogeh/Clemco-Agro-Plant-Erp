@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Profile | Clemco ERP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        .profile-row {
+            padding: 13px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .label {
+            display: inline-block;
+            width: 190px;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            margin-right: 15px;
+            color: #145da0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Profile</h1>
+    <p>Clemco Agro-Plant Limited</p>
+
+    <div class="profile-row">
+        <span class="label">Employee Number:</span>
+        {{ employee.employee_number }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Username:</span>
+        {{ employee.user.username }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Full Name:</span>
+        {{ employee.user.first_name }}
+        {{ employee.user.last_name }}
+    </div>
+
+{% if employee.profile_photo %}
+    <div>
+        <img
+            src="{{ employee.profile_photo.url }}"
+            alt="Employee photograph"
+            width="150"
+            height="150"
+            style="object-fit: cover; border-radius: 10px;"
+        >
+    </div>
+{% else %}
+    <p>No employee photograph uploaded.</p>
+{% endif %}
+
+    <div class="profile-row">
+        <span class="label">Email:</span>
+        {{ employee.user.email|default:"Not provided" }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Phone:</span>
+        {{ employee.phone|default:"Not provided" }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Job Title:</span>
+        {{ employee.job_title }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Company:</span>
+        {{ employee.company.name }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Site:</span>
+        {{ employee.site.name }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Department:</span>
+        {{ employee.department.name }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Role:</span>
+        {{ employee.role.name|default:"Not assigned" }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Date Employed:</span>
+        {{ employee.date_employed|default:"Not provided" }}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Reports To:</span>
+
+        {% if employee.reports_to %}
+            {{ employee.reports_to.user.first_name }}
+            {{ employee.reports_to.user.last_name }}
+        {% else %}
+            Not assigned
+        {% endif %}
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Employment Status:</span>
+        {{ employee.get_employment_status_display }}
+    </div>
+
+    <a href="{% url 'employee_list' %}">Back to Directory</a>
+
+    {% if can_edit %}
+        <a href="{% url 'employee_edit' employee.id %}">
+            Edit Employee
+        </a>
+
+        <p>
+    <a href="{% url 'employment_history_list' employee.id %}">
+        View Employment History
+    </a>
+</p>
+
+        <p>
+            <a href="{% url 'employee_history' employee.id %}">
+                View Employee Change History
+            </a>
+        </p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

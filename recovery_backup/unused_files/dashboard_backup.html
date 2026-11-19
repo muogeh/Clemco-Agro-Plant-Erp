@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CLEMCO AGRO-PLANT LIMITED | Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background-color: #176b3a;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        .welcome {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #176b3a;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #176b3a;
+        }
+
+        .card p {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CLEMCO AGRO-PLANT LIMITED</h1>
+        <p>Factory Management System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+    <h2>Welcome, {{ request.user.username }}!</h2>
+    <p>You are logged in to AgroPlant ERP.</p>
+    <p>Your factory management dashboard.</p>
+    <p>Use this dashboard to access your authorised department modules.</p>
+</section>
+
+        <section class="modules">
+
+            <div class="card">
+                <h3>Inventory & Warehouse</h3>
+                <p>Manage raw materials, stock receipts and stock issues.</p>
+            </div>
+
+            <div class="card">
+                <h3>Procurement</h3>
+                <p>Manage purchase requests, suppliers and procurement records.</p>
+            </div>
+
+            <div class="card">
+                <h3>Production</h3>
+                <p>Monitor production activities, materials and finished products.</p>
+            </div>
+
+            <div class="card">
+                <h3>Sales & Marketing</h3>
+                <p>Manage customers, sales orders, product pricing, deliveries and marketing activities.</p>
+            </div>
+
+            <div class="card">
+                <h3>Weighbridge</h3>
+                <p>Record vehicle weights and material quantities.</p>
+            </div>
+
+            <div class="card">
+                <h3>Quality Control</h3>
+                <p>Record laboratory tests and product quality results.</p>
+            </div>
+
+            <div class="card">
+                <h3>Finance & Accounting</h3>
+                <p>Manage expenditure, budgets and financial reports.</p>
+            </div>
+
+            <div class="card">
+                <h3>Human Resources</h3>
+                <p>Manage staff information and attendance records.</p>
+            </div>
+
+            <div class="card">
+                <h3>Management Reports</h3>
+                <p>Review factory performance and management reports.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+        <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log Out</button>
+    </form>
+
+</body>
+</html>

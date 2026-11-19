@@ -1,0 +1,31 @@
+{% extends "quality/base.html" %}
+
+{% block content %}
+
+<h2>{% if editing %}Record Quality Decision{% else %}Record Quality Inspection{% endif %}</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<p>
+    <strong>Important:</strong>
+    Only approved or partly received purchase orders appear in the list.
+    Once a decision of Accepted, Rejected or Partially Accepted is saved,
+    it cannot be changed. Accepted or partly accepted material can then
+    be weighed at the weighbridge.
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Inspection</button>
+
+    <a href="{% url 'quality:inspection_list' %}?company={{ company.pk }}">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

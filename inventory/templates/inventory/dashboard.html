@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clemco Inventory</title>
+    <style>
+        body { font-family: Arial; background: #f3f6f4; margin: 0; color: #26352c; }
+        header { background: #145c38; color: white; padding: 22px 35px; }
+        main { padding: 30px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 18px; }
+        .card, .panel { background: white; padding: 22px; border-radius: 9px; box-shadow: 0 2px 8px #0001; }
+        .number { font-size: 30px; font-weight: bold; color: #145c38; }
+        a.button { display: inline-block; background: #145c38; color: white; padding: 12px 16px; margin: 7px 5px 7px 0; text-decoration: none; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #e5eee8; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Clemco Agro-Plant Limited</h1>
+    <h2>Inventory Management</h2>
+    <p>{{ company.name }}</p>
+</header>
+
+<main>
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <div class="cards">
+        <div class="card">
+            <p>Registered Products</p>
+            <div class="number">{{ product_count }}</div>
+        </div>
+        <div class="card">
+            <p>Product Categories</p>
+            <div class="number">{{ category_count }}</div>
+        </div>
+        <div class="card">
+            <p>Total Stock Quantity</p>
+            <div class="number">{{ total_stock }}</div>
+        </div>
+    </div>
+
+    <section class="panel" style="margin-top:25px;">
+        <h3>Inventory Operations</h3>
+        <a class="button" href="{% url 'inventory:product_list' %}">Products</a>
+        <a class="button" href="{% url 'inventory:category_list' %}">Categories</a>
+        <a class="button" href="{% url 'inventory:stock_balances' %}">Stock Balances</a>
+        <a class="button" href="{% url 'inventory:stock_receipt' %}">Receive Stock</a>
+        <a class="button" href="{% url 'inventory:stock_issue' %}">Issue Stock</a>
+        <a class="button" href="{% url 'inventory:stock_transfer' %}">Transfer Stock</a>
+        <a class="button" href="{% url 'inventory:movement_history' %}">Movement History</a>
+    </section>
+
+    <section class="panel" style="margin-top:25px;">
+        <h3>Recent Stock Movements</h3>
+        <table>
+            <tr>
+                <th>Reference</th>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Date</th>
+            </tr>
+            {% for item in recent_movements %}
+            <tr>
+                <td>{{ item.reference_number }}</td>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.get_movement_type_display }}</td>
+                <td>{{ item.quantity }} {{ item.product.get_unit_display }}</td>
+                <td>{{ item.created_at|date:"d M Y H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No stock movements recorded.</td></tr>
+            {% endfor %}
+        </table>
+    </section>
+</main>
+</body>
+</html>

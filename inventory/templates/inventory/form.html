@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }} - Clemco ERP</title>
+    <style>
+        body { font-family: Arial; background: #f3f6f4; padding: 30px; color: #26352c; }
+        .box { max-width: 750px; margin: auto; background: white; padding: 30px; border-radius: 9px; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 7px 0 17px; box-sizing: border-box; }
+        button { background: #145c38; color: white; padding: 12px 22px; border: 0; cursor: pointer; }
+        .errorlist { color: #b00020; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>{{ title }}</h2>
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+        {% endfor %}
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="{% url 'inventory:dashboard' %}">Return to Inventory Dashboard</a></p>
+</div>
+</body>
+</html>

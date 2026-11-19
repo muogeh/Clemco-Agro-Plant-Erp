@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Record Employment Event | Clemco ERP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f7;
+            padding: 30px;
+            color: #26352d;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #145c36;
+        }
+
+        .employee-info {
+            background: #f4f7f5;
+            padding: 15px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #145c36;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .errors {
+            color: #b00020;
+            margin-top: 5px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #eaf4ed;
+            margin-bottom: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #145c36;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Record Employment Event</h1>
+
+    <div class="employee-info">
+
+        <strong>Employee:</strong>
+        {{ employee.user.get_full_name|default:employee.user.username }}
+
+        <br>
+
+        <strong>Employee Number:</strong>
+        {{ employee.employee_number }}
+
+        <br>
+
+        <strong>Department:</strong>
+        {{ employee.department.name }}
+
+        <br>
+
+        <strong>Current Job Title:</strong>
+        {{ employee.job_title }}
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            <div class="field">
+
+                {{ field.label_tag }}
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="errors">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit">
+            Save Employment Record
+        </button>
+
+    </form>
+
+    <a
+        href="{% url 'employment_history_list' employee.id %}"
+        class="back"
+    >
+        ← Return to Employment History
+    </a>
+
+</div>
+
+</body>
+</html>

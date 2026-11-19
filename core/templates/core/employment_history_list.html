@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employment History | Clemco ERP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f7;
+            padding: 30px;
+            color: #26352d;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #145c36;
+        }
+
+        .employee-info {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #145c36;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f4f7f5;
+        }
+
+        .button {
+            display: inline-block;
+            background: #145c36;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 10px 10px 0;
+        }
+
+        .secondary {
+            background: #53645a;
+        }
+
+        .empty {
+            padding: 20px;
+            background: #f4f7f5;
+            border-radius: 5px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employment History</h1>
+
+    <div class="employee-info">
+        <strong>Employee:</strong>
+        {{ employee.user.get_full_name|default:employee.user.username }}
+
+        <br>
+
+        <strong>Employee Number:</strong>
+        {{ employee.employee_number }}
+
+        <br>
+
+        <strong>Department:</strong>
+        {{ employee.department.name }}
+
+        <br>
+
+        <strong>Current Job Title:</strong>
+        {{ employee.job_title }}
+    </div>
+
+    {% if can_record %}
+        <a
+            href="{% url 'employment_history_add' employee.id %}"
+            class="button"
+        >
+            + Record Employment Event
+        </a>
+    {% endif %}
+
+    <a
+        href="{% url 'employee_detail' employee.id %}"
+        class="button secondary"
+    >
+        Back to Employee Profile
+    </a>
+
+    <div class="table-wrapper">
+
+        {% if history %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Effective Date</th>
+                        <th>Event</th>
+                        <th>Previous Position</th>
+                        <th>New Position</th>
+                        <th>Previous Department</th>
+                        <th>New Department</th>
+                        <th>Previous Site</th>
+                        <th>New Site</th>
+                        <th>Recorded By</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in history %}
+
+                        <tr>
+                            <td>{{ record.effective_date }}</td>
+
+                            <td>{{ record.get_event_type_display }}</td>
+
+                            <td>
+                                {{ record.previous_job_title|default:"—" }}
+                            </td>
+
+                            <td>
+                                {{ record.new_job_title|default:"—" }}
+                            </td>
+
+                            <td>
+                                {{ record.previous_department|default:"—" }}
+                            </td>
+
+                            <td>
+                                {{ record.new_department|default:"—" }}
+                            </td>
+
+                            <td>
+                                {{ record.previous_site|default:"—" }}
+                            </td>
+
+                            <td>
+                                {{ record.new_site|default:"—" }}
+                            </td>
+
+                            <td>{{ record.recorded_by.username }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        {% else %}
+
+            <div class="empty">
+                No employment history has been recorded for this employee.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

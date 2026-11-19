@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Categories</title>
+</head>
+<body>
+<h2>Product Categories</h2>
+
+<a href="{% url 'inventory:category_add' %}">Add Category</a>
+<a href="{% url 'inventory:dashboard' %}">Dashboard</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Status</th>
+    </tr>
+    {% for category in categories %}
+    <tr>
+        <td>{{ category.code }}</td>
+        <td>{{ category.name }}</td>
+        <td>{{ category.description }}</td>
+        <td>{{ category.is_active|yesno:"Active,Inactive" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No categories registered.</td></tr>
+    {% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organisational Chart</title>
+</head>
+<body>
+
+    <h1>Organisational Chart</h1>
+
+    <p>
+        This page displays active employees and their reporting relationships.
+    </p>
+
+    <p>
+        <a href="{% url 'employee_list' %}">Employee Directory</a>
+    </p>
+
+    <hr>
+
+    {% if chart_departments %}
+        {% for group in chart_departments %}
+
+            <h2>{{ group.department.name }}</h2>
+
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Employee Number</th>
+                        <th>Employee Name</th>
+                        <th>Job Title</th>
+                        <th>Reports To</th>
+                        <th>Site</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for employee in group.employees %}
+                        <tr>
+                            <td>{{ employee.employee_number }}</td>
+                            <td>
+                                <a href="{% url 'employee_detail' employee.id %}">
+                                    {{ employee.user.get_full_name|default:employee.user.username }}
+                                </a>
+                            </td>
+                            <td>{{ employee.job_title|default:"—" }}</td>
+                            <td>
+                                {% if employee.reports_to %}
+                                    {{ employee.reports_to.user.get_full_name|default:employee.reports_to.user.username }}
+                                {% else %}
+                                    Not assigned
+                                {% endif %}
+                            </td>
+                            <td>{{ employee.site.name }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <br>
+
+        {% endfor %}
+    {% else %}
+        <p>No active employee records are available to display.</p>
+    {% endif %}
+
+</body>
+</html>

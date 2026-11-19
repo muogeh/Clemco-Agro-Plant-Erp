@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Change History</title>
+</head>
+<body>
+
+    <h1>Employee Change History</h1>
+
+    <p>
+        <strong>Employee:</strong>
+        {{ employee.user.get_full_name|default:employee.user.username }}
+    </p>
+
+    <p>
+        <strong>Employee Number:</strong>
+        {{ employee.employee_number }}
+    </p>
+
+    <p>
+        <a href="{% url 'employee_detail' employee.id %}">
+            Back to Employee Details
+        </a>
+    </p>
+
+    <hr>
+
+    {% if history %}
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Date and Time</th>
+                    <th>Changed By</th>
+                    <th>Field</th>
+                    <th>Previous Value</th>
+                    <th>New Value</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in history %}
+                    <tr>
+                        <td>{{ item.created_at|date:"d M Y, H:i" }}</td>
+                        <td>
+                            {{ item.changed_by.get_full_name|default:item.changed_by.username }}
+                        </td>
+                        <td>{{ item.field_name }}</td>
+                        <td>{{ item.old_value|default:"—" }}</td>
+                        <td>{{ item.new_value|default:"—" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No employee changes have been recorded yet.</p>
+    {% endif %}
+
+</body>
+</html>

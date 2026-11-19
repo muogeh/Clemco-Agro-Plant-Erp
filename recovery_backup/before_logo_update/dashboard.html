@@ -1,0 +1,972 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clemco Agro-Plant Limited | ERP Dashboard</title>
+
+    <style>
+        :root {
+            --green: #145c36;
+            --dark-green: #0b3523;
+            --light-green: #eaf4ed;
+            --gold: #d5a52b;
+            --white: #ffffff;
+            --background: #f4f7f5;
+            --text: #26352d;
+            --muted: #718078;
+            --border: #e2e9e4;
+            --sidebar-width: 270px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* LEFT SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--dark-green);
+            color: var(--white);
+            overflow-y: auto;
+            z-index: 1000;
+            padding-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 22px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.13);
+        }
+
+        .brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .brand-name {
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .brand-name span {
+            display: block;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-section {
+            padding: 22px 18px 8px;
+            color: #a8c1b2;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar nav {
+            padding: 0 12px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d9e7dd;
+            padding: 12px 13px;
+            margin-bottom: 4px;
+            border-radius: 7px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: var(--green);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin: 25px 17px 0;
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            color: #a8c1b2;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            min-height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topbar h2 {
+            font-size: 18px;
+            color: var(--dark-green);
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--light-green);
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .user-details strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .user-details span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 12px;
+            cursor: pointer;
+        }
+
+        /* PAGE CONTENT */
+
+        .content {
+            padding: 30px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(115deg, #10472d, #197044);
+            border-radius: 12px;
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 35px solid rgba(255,255,255,0.07);
+            border-radius: 50%;
+            right: -45px;
+            top: -75px;
+        }
+
+        .welcome-banner h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-banner p {
+            color: #d9eadf;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.13);
+            color: #f5d98e;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0 16px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark-green);
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* INFORMATION CARDS */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .overview-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 19px;
+        }
+
+        .overview-card .card-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .overview-card h3 {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .overview-card strong {
+            display: block;
+            color: var(--dark-green);
+            font-size: 19px;
+        }
+
+        .overview-card small {
+            color: var(--muted);
+            font-size: 10px;
+            display: block;
+            margin-top: 7px;
+        }
+
+        /* DEPARTMENT CARDS */
+
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .department-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.2s;
+            min-height: 175px;
+        }
+
+        .department-card:hover {
+            border-color: var(--green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(15,60,35,0.07);
+        }
+
+        .department-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--light-green);
+            color: var(--green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .department-card h3 {
+            color: var(--dark-green);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .department-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .module-status {
+            display: inline-block;
+            margin-top: 13px;
+            background: #fff5dc;
+            color: #896315;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* SYSTEM NOTICE */
+
+        .notice {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 7px;
+            padding: 17px;
+            margin-top: 28px;
+        }
+
+        .notice h3 {
+            color: var(--dark-green);
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .notice p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 25px 30px;
+            color: var(--muted);
+            font-size: 10px;
+            border-top: 1px solid var(--border);
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            background: #fff0ed;
+            color: #a43d2e;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #fbd9d3;
+        }
+
+        /* TABLET SCREEN */
+
+        @media (max-width: 1100px) {
+            .overview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .department-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE SCREEN */
+
+        @media (max-width: 700px) {
+            .sidebar {
+                display: none;
+                position: relative;
+                width: 100%;
+                height: auto;
+                bottom: auto;
+            }
+
+            .sidebar.open {
+                display: block;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: inline-block;
+            }
+
+            .topbar {
+                padding: 13px 15px;
+            }
+
+            .topbar h2 {
+                font-size: 15px;
+            }
+
+            .user-details {
+                display: none;
+            }
+
+            .content {
+                padding: 18px 14px;
+            }
+
+            .welcome-banner {
+                padding: 23px 19px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 20px;
+            }
+
+            .overview-grid,
+            .department-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img
+                src="{% static 'images/clemco-logo.svg' %}"
+                alt="Clemco Agro-Plant Limited logo"
+            >
+
+            <div class="brand-name">
+                CLEMCO AGRO-PLANT
+                <span>LIMITED</span>
+            </div>
+        </div>
+
+        <div class="nav-section">Main workspace</div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#departments">
+                <span class="nav-icon">▦</span>
+                All Departments
+            </a>
+        </nav>
+
+
+        {% if can_view_employees %}
+
+            <div class="nav-section">Employee management</div>
+
+            <nav>
+                <a href="{% url 'employee_list' %}">
+                    <span class="nav-icon">👥</span>
+                    Employee Directory
+                </a>
+
+        <a href="{% url 'organisational_chart' %}">
+            <span class="nav-icon">🏢</span>
+            Organisational Chart
+        </a>
+
+        {% if can_register_employees %}
+            <a href="{% url 'employee_registration' %}">
+                <span class="nav-icon">＋</span>
+                Register Employee
+            </a>
+        {% endif %}
+    </nav>
+
+{% endif %}
+
+
+{% if can_access_admin %}
+
+    <div class="nav-section">System administration</div>
+
+    <nav>
+        <a href="{% url 'admin:index' %}">
+            <span class="nav-icon">⚙</span>
+            Django Administration
+        </a>
+    </nav>
+
+{% endif %}
+
+        <div class="nav-section">Factory operations</div>
+
+        <nav>
+            <a href="#inventory">
+                <span class="nav-icon">▣</span>
+                Inventory & Warehouse
+            </a>
+
+            <a href="#procurement">
+                <span class="nav-icon">🛒</span>
+                Procurement & Logistics
+            </a>
+
+            <a href="#production">
+                <span class="nav-icon">⚙</span>
+                Production & Operations
+            </a>
+
+            <a href="#sales">
+                <span class="nav-icon">▤</span>
+                Sales & Marketing
+            </a>
+
+            <a href="#weighbridge">
+                <span class="nav-icon">⚖</span>
+                Weighbridge
+            </a>
+
+            <a href="#quality">
+                <span class="nav-icon">✓</span>
+                Quality Control
+            </a>
+        </nav>
+
+        <div class="nav-section">Corporate management</div>
+
+        <nav>
+            <a href="#finance">
+                <span class="nav-icon">₦</span>
+                Finance & Accounting
+            </a>
+
+            <a href="#hr">
+                <span class="nav-icon">♙</span>
+                Administration & HR
+            </a>
+
+            <a href="#safety">
+                <span class="nav-icon">✚</span>
+                Environmental Health & Safety
+            </a>
+
+            <a href="#reports">
+                <span class="nav-icon">▥</span>
+                Management Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>Clemco Agro-Plant Limited</strong><br>
+            Factory Management System<br>
+            Otukpo, Benue State, Nigeria
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN PAGE -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    onclick="toggleSidebar()"
+                    aria-label="Toggle navigation menu"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <h2>ERP Management Workspace</h2>
+                    <p>Company operations and departmental overview</p>
+                </div>
+
+            </div>
+
+            <div class="user-area">
+
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div class="user-details">
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Signed in</span>
+                </div>
+
+                <form
+                    method="POST"
+                    action="{% url 'logout' %}"
+                    class="logout-form"
+                >
+                    {% csrf_token %}
+
+                    <button type="submit" class="logout-button">
+                        Log out
+                    </button>
+                </form>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <div class="content">
+
+            <!-- WELCOME BANNER -->
+
+            <section class="welcome-banner">
+
+                <span class="welcome-label">
+                    Company ERP System
+                </span>
+
+                <h1>
+                    Welcome, {{ request.user.username }}!
+                </h1>
+
+                <p>
+                    Welcome to the Clemco Agro-Plant Limited
+                    Enterprise Resource Planning System. This workspace
+                    will bring together the company's factory operations,
+                    inventory, procurement, production, finance,
+                    administration and management reporting.
+                </p>
+
+            </section>
+
+
+            <!-- OVERVIEW -->
+
+            <section>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Company Overview</h2>
+                        <p>General information about the ERP workspace.</p>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+
+                    <div class="overview-card">
+                        <div class="card-icon">🏭</div>
+                        <h3>Company</h3>
+                        <strong>Clemco Agro-Plant</strong>
+                        <small>Factory management system</small>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon">👥</div>
+                        <h3>Departments</h3>
+                        <strong>10</strong>
+                        <small>Planned company departments</small>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon">📍</div>
+                        <h3>Factory Location</h3>
+                        <strong>Otukpo</strong>
+                        <small>Benue State, Nigeria</small>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-icon">🔐</div>
+                        <h3>Account</h3>
+                        <strong>Active session</strong>
+                        <small>Authenticated user workspace</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEPARTMENT MODULES -->
+
+            <section id="departments">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Departmental Modules</h2>
+                        <p>
+                            The major departments that will operate
+                            within the company ERP.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="department-grid">
+
+                    <article class="department-card" id="inventory">
+                        <div class="department-icon">📦</div>
+                        <h3>Inventory & Warehouse</h3>
+                        <p>
+                            Raw material receiving, stock control,
+                            warehouse issues, finished goods and
+                            stock reconciliation.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="procurement">
+                        <div class="department-icon">🛒</div>
+                        <h3>Procurement & Logistics</h3>
+                        <p>
+                            Purchase requests, supplier records,
+                            purchase orders, deliveries and
+                            logistics management.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="production">
+                        <div class="department-icon">⚙</div>
+                        <h3>Production & Operations</h3>
+                        <p>
+                            Soyabean processing, vegetable oil,
+                            livestock feed, rice milling and
+                            cassava processing operations.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="sales">
+                        <div class="department-icon">📈</div>
+                        <h3>Sales & Marketing</h3>
+                        <p>
+                            Customer records, product sales,
+                            sales orders, dispatch and
+                            marketing performance.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="weighbridge">
+                        <div class="department-icon">⚖</div>
+                        <h3>Weighbridge</h3>
+                        <p>
+                            Vehicle weighing, gross weight,
+                            tare weight, net weight and
+                            material movement records.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="quality">
+                        <div class="department-icon">🧪</div>
+                        <h3>Quality Control & Laboratory</h3>
+                        <p>
+                            Raw material inspection, laboratory
+                            analysis, product quality tests
+                            and quality approval.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="finance">
+                        <div class="department-icon">₦</div>
+                        <h3>Finance & Accounting</h3>
+                        <p>
+                            Budgets, expenditure, income,
+                            payments, accounts and
+                            financial statements.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="hr">
+                        <div class="department-icon">👥</div>
+                        <h3>Administration & HR</h3>
+                        <p>
+                            Staff records, attendance,
+                            shifts, leave, payroll and
+                            employee administration.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="safety">
+                        <div class="department-icon">🦺</div>
+                        <h3>Environmental Health & Safety</h3>
+                        <p>
+                            Safety inspections, incident
+                            reports, environmental records
+                            and workplace compliance.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                    <article class="department-card" id="reports">
+                        <div class="department-icon">📊</div>
+                        <h3>Management Reports</h3>
+                        <p>
+                            Departmental performance,
+                            budgets, expenditure, production
+                            reports and profit and loss.
+                        </p>
+                        <span class="module-status">Under development</span>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM NOTICE -->
+
+            <section class="notice">
+
+                <h3>System Development Notice</h3>
+
+                <p>
+                    The departmental modules displayed here represent
+                    the planned structure of the Clemco Agro-Plant
+                    Limited ERP. They are currently interface
+                    placeholders. Their database operations,
+                    departmental permissions, approval workflows
+                    and reports will be implemented and tested
+                    progressively.
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <span>
+                © 2026 Clemco Agro-Plant Limited.
+                All rights reserved.
+            </span>
+
+            <span>
+                Enterprise Resource Planning System
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("open");
+        }
+    </script>
+
+</body>
+</html>

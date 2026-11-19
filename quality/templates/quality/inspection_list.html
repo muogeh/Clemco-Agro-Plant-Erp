@@ -1,0 +1,59 @@
+{% extends "quality/base.html" %}
+
+{% block content %}
+
+<h2>Quality Inspections</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+{% if can_record %}
+<p>
+    <a href="{% url 'quality:inspection_create' %}?company={{ company.pk }}">
+        Record Inspection
+    </a>
+</p>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Inspection</th>
+            <th>Purchase Order</th>
+            <th>Product</th>
+            <th>Decision</th>
+            <th>Accepted</th>
+            <th>Rejected</th>
+            <th>Inspected By</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for inspection in inspections %}
+        <tr>
+            <td>{{ inspection.inspection_number }}</td>
+            <td>{{ inspection.purchase_order_line.purchase_order.order_number }}</td>
+            <td>{{ inspection.purchase_order_line.product.name }}</td>
+            <td>{{ inspection.get_decision_display }}</td>
+            <td>{{ inspection.accepted_quantity }}</td>
+            <td>{{ inspection.rejected_quantity }}</td>
+            <td>{{ inspection.inspected_by.username }}</td>
+            <td>
+                {% if can_record and inspection.decision == "PENDING" %}
+                    <a href="{% url 'quality:inspection_edit' inspection.id %}?company={{ company.pk }}">
+                        Record decision
+                    </a>
+                {% else %}
+                    Final
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">No quality inspections found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

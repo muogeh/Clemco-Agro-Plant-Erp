@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 28 300 300">
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#23864b"/>
+      <stop offset="100%" stop-color="#064b32"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6d46b"/>
+      <stop offset="100%" stop-color="#d49a19"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer emblem -->
+  <circle cx="200" cy="178" r="135"
+          fill="white" stroke="url(#green)" stroke-width="10"/>
+
+  <!-- Gold agricultural arc -->
+  <path d="M115 75 A120 120 0 0 1 292 105"
+        fill="none" stroke="url(#gold)" stroke-width="9"
+        stroke-linecap="round"/>
+
+  <!-- Grain stem -->
+  <path d="M193 242 Q192 170 202 99"
+        fill="none" stroke="#c99519" stroke-width="7"
+        stroke-linecap="round"/>
+
+  <!-- Grain kernels -->
+  <g fill="url(#gold)">
+    <ellipse cx="181" cy="127" rx="9" ry="19" transform="rotate(-40 181 127)"/>
+    <ellipse cx="211" cy="119" rx="9" ry="19" transform="rotate(35 211 119)"/>
+    <ellipse cx="180" cy="158" rx="9" ry="19" transform="rotate(-40 180 158)"/>
+    <ellipse cx="215" cy="151" rx="9" ry="19" transform="rotate(35 215 151)"/>
+    <ellipse cx="184" cy="187" rx="9" ry="19" transform="rotate(-35 184 187)"/>
+    <ellipse cx="216" cy="181" rx="9" ry="19" transform="rotate(35 216 181)"/>
+  </g>
+
+  <!-- Leaf -->
+  <path d="M76 237
+           C77 162 119 115 170 111
+           C161 168 132 220 76 237Z"
+        fill="url(#green)"/>
+
+  <path d="M84 225 Q117 180 151 132"
+        fill="none" stroke="#b7d9b9" stroke-width="5"
+        stroke-linecap="round"/>
+
+  <!-- Factory building -->
+  <path d="M205 220 L205 174 L236 153 L236 174
+           L267 153 L267 220 Z"
+        fill="url(#green)"/>
+
+  <!-- Factory roof and chimney -->
+  <path d="M199 174 L236 147 L236 160 L267 140
+           L278 158 L278 220 L199 220 Z"
+        fill="#12643e"/>
+
+  <rect x="245" y="126" width="12" height="35" rx="2"
+        fill="#d4a326"/>
+
+  <!-- Factory windows -->
+  <g fill="#f7f5e9">
+    <rect x="213" y="185" width="11" height="13" rx="1"/>
+    <rect x="231" y="185" width="11" height="13" rx="1"/>
+    <rect x="249" y="185" width="11" height="13" rx="1"/>
+    <rect x="213" y="203" width="11" height="11" rx="1"/>
+    <rect x="231" y="203" width="11" height="11" rx="1"/>
+    <rect x="249" y="203" width="11" height="11" rx="1"/>
+  </g>
+
+  <!-- Agricultural ground -->
+  <path d="M77 248 Q153 218 320 238"
+        fill="none" stroke="url(#green)" stroke-width="9"
+        stroke-linecap="round"/>
+
+  <path d="M101 263 Q190 239 296 257"
+        fill="none" stroke="url(#gold)" stroke-width="6"
+        stroke-linecap="round"/>
+</svg>

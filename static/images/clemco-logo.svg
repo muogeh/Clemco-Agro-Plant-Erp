@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#237746"/>
+      <stop offset="100%" stop-color="#104B30"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5D477"/>
+      <stop offset="100%" stop-color="#C89A35"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="200" r="190" fill="#FFFFFF"/>
+  <circle cx="200" cy="200" r="177" fill="none" stroke="#D3A642" stroke-width="5"/>
+  <circle cx="200" cy="200" r="165" fill="none" stroke="#237746" stroke-width="2"/>
+
+  <path d="M200 45
+           C151 78 116 123 112 176
+           C109 220 143 245 181 222
+           C207 206 216 171 200 145
+           C184 119 176 88 200 45Z"
+        fill="url(#green)"/>
+
+  <path d="M200 54
+           C203 105 192 151 163 199"
+        fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M201 78
+           C229 58 254 65 266 91
+           C235 103 214 99 201 78Z"
+        fill="#77A95D"/>
+
+  <path d="M190 118
+           C224 97 254 108 262 135
+           C233 146 208 140 190 118Z"
+        fill="#4D9550"/>
+
+  <path d="M174 157
+           C205 139 231 150 236 174
+           C211 187 188 179 174 157Z"
+        fill="#A9C875"/>
+
+  <path d="M200 45
+           C224 76 238 111 239 145"
+        fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <g fill="url(#gold)">
+    <ellipse cx="278" cy="86" rx="8" ry="16" transform="rotate(-35 278 86)"/>
+    <ellipse cx="294" cy="104" rx="8" ry="16" transform="rotate(-35 294 104)"/>
+    <ellipse cx="305" cy="125" rx="8" ry="16" transform="rotate(-35 305 125)"/>
+    <ellipse cx="311" cy="147" rx="8" ry="16" transform="rotate(-35 311 147)"/>
+    <ellipse cx="309" cy="169" rx="8" ry="16" transform="rotate(-35 309 169)"/>
+    <ellipse cx="297" cy="189" rx="8" ry="16" transform="rotate(-35 297 189)"/>
+    <ellipse cx="282" cy="207" rx="8" ry="16" transform="rotate(-35 282 207)"/>
+  </g>
+
+  <path d="M275 73 C300 118 307 163 276 215"
+        fill="none" stroke="#C89A35" stroke-width="3" stroke-linecap="round"/>
+
+  <g transform="translate(0 12)">
+    <path d="M119 209 L119 175 L139 175 L139 190 L153 190 L153 164 L173 164 L173 209Z"
+          fill="url(#green)" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M115 175 L146 155 L177 175"
+          fill="none" stroke="#237746" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="125" y="187" width="8" height="11" fill="#F5D477"/>
+    <rect x="158" y="178" width="8" height="12" fill="#F5D477"/>
+    <rect x="158" y="194" width="8" height="12" fill="#F5D477"/>
+    <rect x="142" y="181" width="8" height="28" fill="#FFFFFF"/>
+  </g>
+
+  <path d="M94 242 Q200 264 306 242"
+        fill="none" stroke="#C89A35" stroke-width="4" stroke-linecap="round"/>
+
+  <text x="200" y="285"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="27"
+        font-weight="700"
+        letter-spacing="1"
+        fill="#155B38">CLEMCO</text>
+
+  <text x="200" y="309"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="14"
+        font-weight="700"
+        letter-spacing="1.5"
+        fill="#B38A2E">AGRO-PLANT LIMITED</text>
+
+  <path d="M103 323 H297" stroke="#D3A642" stroke-width="2"/>
+
+  <text x="200" y="341"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="10"
+        letter-spacing="1.2"
+        fill="#155B38">GROWING VALUE</text>
+</svg>

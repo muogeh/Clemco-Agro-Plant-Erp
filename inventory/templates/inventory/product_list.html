@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Register</title>
+</head>
+<body>
+<h2>Product Register</h2>
+
+<a href="{% url 'inventory:product_add' %}">Register Product</a>
+<a href="{% url 'inventory:dashboard' %}">Dashboard</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Code</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Unit</th>
+        <th>Reorder Level</th>
+        <th>Status</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.code }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category.name }}</td>
+        <td>{{ product.get_unit_display }}</td>
+        <td>{{ product.reorder_level }}</td>
+        <td>{{ product.is_active|yesno:"Active,Inactive" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No products registered.</td></tr>
+    {% endfor %}
+</table>
+</body>
+</html>
