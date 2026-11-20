@@ -68,7 +68,7 @@ def require_inventory_write_access(user, company):
     profile = get_employee_profile(user)
 
     if not profile:
-        raise ValidationError("You do not have an active ERP employee profile.")
+        raise ValidationError("You do not have an active employee profile.")
 
     if profile.company_id != company.pk:
         raise ValidationError("You cannot modify another company's stock.")

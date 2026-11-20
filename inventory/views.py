@@ -25,7 +25,7 @@ def inventory_access(user, write=False):
     profile = get_employee_profile(user)
 
     if not profile:
-        raise PermissionDenied("You do not have ERP access.")
+        raise PermissionDenied("You do not have access to this system.")
 
     department = Department.objects.filter(
         company=profile.company,

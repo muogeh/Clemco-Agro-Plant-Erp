@@ -1,6 +1,6 @@
-# Clemco Agro-Plant Limited ERP
+# Clemco Agro-Plant Limited
 
-Django ERP for Clemco Agro-Plant Limited, Otukpo, Benue State, Nigeria.
+Company management system for Clemco Agro-Plant Limited, Otukpo, Benue State, Nigeria.
 Apps: core, inventory, procurement, quality, weighbridge, receiving.
 
 ## Setup (Ubuntu, Python 3.12)

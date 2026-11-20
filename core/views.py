@@ -12,8 +12,8 @@ from .forms import EmployeeRegistrationForm
 
 def home(request):
     return HttpResponse(
-        "<h1>Clemco Agro-Plant ERP</h1>"
-        "<p>Welcome to the company ERP system.</p>"
+        "<h1>Clemco Agro-Plant Limited</h1>"
+        "<p>Welcome to Clemco Agro-Plant Limited.</p>"
     )
 
 
