@@ -57,3 +57,8 @@ class GoodsReceiptAdmin(admin.ModelAdmin):
     list_filter = ("status", "warehouse")
     readonly_fields = ("status", "received_by", "received_at")
     actions = [confirm_selected_receipts]
+
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.received_by = request.user
+        super().save_model(request, obj, form, change)

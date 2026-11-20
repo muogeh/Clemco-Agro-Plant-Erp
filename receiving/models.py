@@ -38,6 +38,10 @@ class GoodsReceipt(models.Model):
     remarks = models.TextField(blank=True)
 
     def clean(self):
+        # A missing ticket or an invalid quantity is reported by the form field itself.
+        if not self.weighbridge_ticket_id or self.received_quantity is None:
+            return
+
         ticket = self.weighbridge_ticket
 
         if self.received_quantity <= 0:
