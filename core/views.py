@@ -96,6 +96,11 @@ def dashboard(request):
                 reverse("quality:inspection_list") + suffix
             )
 
+        if can_open("WEIGHBRIDGE"):
+            module_links["weighbridge"] = (
+                reverse("weighbridge:ticket_list") + suffix
+            )
+
     return render(
         request,
         "core/dashboard.html",

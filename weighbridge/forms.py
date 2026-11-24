@@ -1,4 +1,7 @@
 from django import forms
+
+from quality.models import QualityInspection
+
 from .models import WeighbridgeTicket
 
 
@@ -17,6 +20,34 @@ class WeighbridgeTicketForm(forms.ModelForm):
         widgets = {
             "remarks": forms.Textarea(attrs={"rows": 3}),
         }
+
+    def __init__(self, *args, company=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Only material that Quality Control has approved, from this
+        # company's orders, and that has not been weighed yet.
+        self.fields["inspection"].queryset = (
+            QualityInspection.objects
+            .filter(
+                decision__in=["ACCEPTED", "PARTIAL"],
+                purchase_order_line__purchase_order__company=company,
+                weighbridge_ticket__isnull=True,
+            )
+            .select_related(
+                "purchase_order_line__purchase_order",
+                "purchase_order_line__product",
+            )
+            .order_by("-id")
+        )
+
+        self.fields["inspection"].label_from_instance = (
+            lambda inspection: (
+                f"{inspection.inspection_number} - "
+                f"{inspection.purchase_order_line.purchase_order.order_number} - "
+                f"{inspection.purchase_order_line.product.name} "
+                f"(accepted {inspection.accepted_quantity})"
+            )
+        )
 
     def clean(self):
         cleaned_data = super().clean()

@@ -13,6 +13,7 @@ urlpatterns = [
     path("inventory/", include("inventory.urls")),
     path("receiving/", include("receiving.urls")),
     path("quality/", include("quality.urls")),
+    path("weighbridge/", include("weighbridge.urls")),
 ]
 
 if settings.DEBUG:

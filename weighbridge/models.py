@@ -35,6 +35,10 @@ class WeighbridgeTicket(models.Model):
                     "QC must accept the material before weighbridge recording."
                 )
 
+        # Missing or invalid weights are reported by the form fields themselves.
+        if self.gross_weight is None or self.tare_weight is None:
+            return
+
         if self.gross_weight <= 0:
             raise ValidationError("Gross weight must be greater than zero.")
 
