@@ -6,7 +6,10 @@ from django.http import HttpResponse, HttpResponseForbidden
 from django.shortcuts import render, redirect
 from django.views.decorators.http import require_POST
 
-from .access import get_role_code, get_employee_profile
+from django.urls import reverse
+
+from .access import can_access_department, get_role_code, get_employee_profile
+from .models import Company, Department
 from .forms import EmployeeRegistrationForm
 
 
@@ -59,10 +62,45 @@ def dashboard(request):
         )
     )
 
+    # Links to the modules that already have pages. A link is shown only
+    # when the user may at least read that department.
+    company = None
+    if request.user.is_superuser:
+        company = Company.objects.filter(is_active=True).order_by("pk").first()
+    elif employee_profile is not None:
+        company = employee_profile.company
+
+    module_links = {}
+
+    if company is not None:
+        def can_open(department_code):
+            department = Department.objects.filter(
+                company=company,
+                code=department_code,
+                is_active=True,
+            ).first()
+            return bool(department) and can_access_department(
+                request.user, department
+            )
+
+        suffix = f"?company={company.pk}"
+
+        if can_open("INVENTORY"):
+            module_links["inventory"] = reverse("inventory:dashboard") + suffix
+            module_links["receiving"] = (
+                reverse("receiving:goods_receipt_list") + suffix
+            )
+
+        if can_open("QUALITY"):
+            module_links["quality"] = (
+                reverse("quality:inspection_list") + suffix
+            )
+
     return render(
         request,
         "core/dashboard.html",
         {
+            "module_links": module_links,
             "role_code": role_code,
             "can_view_employees": can_view_employees,
             "can_register_employees": can_register_employees,

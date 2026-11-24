@@ -398,6 +398,22 @@
             text-transform: uppercase;
         }
 
+        .module-link {
+            display: inline-block;
+            margin: 13px 8px 0 0;
+            background: #145c36;
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .module-link:hover {
+            background: #0b3523;
+        }
+
         /* SYSTEM NOTICE */
 
         .notice {
@@ -600,10 +616,17 @@
         <div class="nav-section">Factory operations</div>
 
         <nav>
-            <a href="#inventory">
+            <a href="{% if module_links.inventory %}{{ module_links.inventory }}{% else %}#inventory{% endif %}">
                 <span class="nav-icon">▣</span>
                 Inventory & Warehouse
             </a>
+
+            {% if module_links.receiving %}
+            <a href="{{ module_links.receiving }}">
+                <span class="nav-icon">📥</span>
+                Goods Receiving
+            </a>
+            {% endif %}
 
             <a href="#procurement">
                 <span class="nav-icon">🛒</span>
@@ -625,7 +648,7 @@
                 Weighbridge
             </a>
 
-            <a href="#quality">
+            <a href="{% if module_links.quality %}{{ module_links.quality }}{% else %}#quality{% endif %}">
                 <span class="nav-icon">✓</span>
                 Quality Control
             </a>
@@ -814,7 +837,12 @@
                             warehouse issues, finished goods and
                             stock reconciliation.
                         </p>
-                        <span class="module-status">Under development</span>
+                        {% if module_links.inventory %}
+                        <a class="module-link" href="{{ module_links.inventory }}">Open Inventory</a>
+                        <a class="module-link" href="{{ module_links.receiving }}">Goods Receiving</a>
+                        {% else %}
+                        <span class="module-status">Restricted to department staff</span>
+                        {% endif %}
                     </article>
 
                     <article class="department-card" id="procurement">
@@ -869,7 +897,11 @@
                             analysis, product quality tests
                             and quality approval.
                         </p>
-                        <span class="module-status">Under development</span>
+                        {% if module_links.quality %}
+                        <a class="module-link" href="{{ module_links.quality }}">Open Quality Control</a>
+                        {% else %}
+                        <span class="module-status">Restricted to department staff</span>
+                        {% endif %}
                     </article>
 
                     <article class="department-card" id="finance">
