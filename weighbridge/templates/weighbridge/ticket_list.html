@@ -1,0 +1,61 @@
+{% extends "weighbridge/base.html" %}
+
+{% block content %}
+
+<h2>Weighbridge Tickets</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+{% if can_record %}
+<p>
+    <a href="{% url 'weighbridge:ticket_create' %}?company={{ company.pk }}">
+        Record Ticket
+    </a>
+</p>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Ticket</th>
+            <th>Vehicle</th>
+            <th>Driver</th>
+            <th>Purchase Order</th>
+            <th>Product</th>
+            <th>Gross (kg)</th>
+            <th>Tare (kg)</th>
+            <th>Net (kg)</th>
+            <th>Recorded By</th>
+            <th>Goods Receipt</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket.ticket_number }}</td>
+            <td>{{ ticket.vehicle_registration }}</td>
+            <td>{{ ticket.driver_name }}</td>
+            <td>{{ ticket.inspection.purchase_order_line.purchase_order.order_number }}</td>
+            <td>{{ ticket.inspection.purchase_order_line.product.name }}</td>
+            <td>{{ ticket.gross_weight }}</td>
+            <td>{{ ticket.tare_weight }}</td>
+            <td>{{ ticket.net_weight }}</td>
+            <td>{{ ticket.recorded_by.username }}</td>
+            <td>
+                {% if ticket.goods_receipt %}
+                    {{ ticket.goods_receipt.get_status_display }}
+                {% else %}
+                    Waiting for warehouse
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="10">No weighbridge tickets found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

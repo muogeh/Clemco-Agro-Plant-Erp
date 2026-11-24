@@ -1,0 +1,31 @@
+{% extends "weighbridge/base.html" %}
+
+{% block content %}
+
+<h2>Record Weighbridge Ticket</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<p>
+    <strong>Important:</strong>
+    Only material that Quality Control has accepted or partly accepted
+    appears in the list, and only if it has not been weighed yet.
+    Net weight is calculated automatically as gross weight minus tare weight.
+    A ticket cannot be changed after it is saved.
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Ticket</button>
+
+    <a href="{% url 'weighbridge:ticket_list' %}?company={{ company.pk }}">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}
