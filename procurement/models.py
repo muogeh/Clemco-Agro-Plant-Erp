@@ -54,6 +54,19 @@ class PurchaseOrder(models.Model):
         related_name="purchase_orders_created",
     )
     created_at = models.DateTimeField(auto_now_add=True)
+    approved_by = models.ForeignKey(
+        "auth.User",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name="purchase_orders_approved",
+    )
+    approved_at = models.DateTimeField(null=True, blank=True, editable=False)
+
+    @property
+    def total_amount(self):
+        return sum((line.total_amount for line in self.lines.all()), 0)
 
     def clean(self):
         if self.supplier_id and self.company_id:
@@ -83,6 +96,10 @@ class PurchaseOrderLine(models.Model):
         return self.quantity * self.unit_price
 
     def clean(self):
+        # Missing or invalid numbers are reported by the form fields themselves.
+        if self.quantity is None or self.unit_price is None:
+            return
+
         if self.quantity <= 0:
             raise ValidationError("Order quantity must be greater than zero.")
 
