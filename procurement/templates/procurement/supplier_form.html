@@ -1,0 +1,21 @@
+{% extends "procurement/base.html" %}
+
+{% block content %}
+
+<h2>{% if editing %}Edit Supplier{% else %}Add Supplier{% endif %}</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Supplier</button>
+
+    <a href="{% url 'procurement:supplier_list' %}?company={{ company.pk }}">Cancel</a>
+
+</form>
+
+{% endblock %}

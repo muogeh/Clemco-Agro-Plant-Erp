@@ -1,0 +1,89 @@
+{% extends "procurement/base.html" %}
+
+{% block content %}
+
+<h2>Purchase Order {{ order.order_number }}</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<table>
+    <tbody>
+        <tr><th>Status</th><td>{{ order.get_status_display }}</td></tr>
+        <tr><th>Supplier</th><td>{{ order.supplier.name }}</td></tr>
+        <tr><th>Delivery site</th><td>{{ order.site.name }}</td></tr>
+        <tr><th>Order date</th><td>{{ order.order_date }}</td></tr>
+        <tr><th>Expected delivery</th><td>{{ order.expected_delivery_date|default:"Not set" }}</td></tr>
+        <tr><th>Created by</th><td>{{ order.created_by.username }}</td></tr>
+        <tr>
+            <th>Approved by</th>
+            <td>
+                {% if order.approved_by %}
+                    {{ order.approved_by.username }}, {{ order.approved_at }}
+                {% else %}
+                    Not approved yet
+                {% endif %}
+            </td>
+        </tr>
+        <tr><th>Notes</th><td>{{ order.notes|default:"None" }}</td></tr>
+    </tbody>
+</table>
+
+<h3>Products</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Line Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for line in lines %}
+        <tr>
+            <td>{{ line.product.name }}</td>
+            <td>{{ line.quantity }} {{ line.product.unit }}</td>
+            <td>{{ line.unit_price }}</td>
+            <td>{{ line.total_amount }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No product lines.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p><strong>Order total:</strong> {{ order.total_amount }}</p>
+
+{% if approval_blocked_own %}
+<p><strong>Note:</strong> You created this order, so another approver must approve it.</p>
+{% endif %}
+
+{% if can_edit %}
+<p>
+    <a href="{% url 'procurement:order_edit' order.id %}?company={{ company.pk }}">Edit Draft</a>
+</p>
+{% endif %}
+
+{% if can_approve %}
+<form method="post" action="{% url 'procurement:order_approve' order.id %}?company={{ company.pk }}">
+    {% csrf_token %}
+    <button type="submit">Approve Purchase Order</button>
+</form>
+{% endif %}
+
+{% if can_edit %}
+<form method="post" action="{% url 'procurement:order_cancel' order.id %}?company={{ company.pk }}">
+    {% csrf_token %}
+    <button type="submit">Cancel Draft</button>
+</form>
+{% endif %}
+
+<p>
+    <a href="{% url 'procurement:order_list' %}?company={{ company.pk }}">Back to purchase orders</a>
+</p>
+
+{% endblock %}

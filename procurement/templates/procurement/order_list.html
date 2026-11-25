@@ -1,0 +1,51 @@
+{% extends "procurement/base.html" %}
+
+{% block content %}
+
+<h2>Purchase Orders</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<p>
+    <a href="{% url 'procurement:supplier_list' %}?company={{ company.pk }}">Suppliers</a>
+    {% if can_record %}
+    |
+    <a href="{% url 'procurement:order_create' %}?company={{ company.pk }}">New Purchase Order</a>
+    {% endif %}
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Order</th>
+            <th>Supplier</th>
+            <th>Delivery Site</th>
+            <th>Order Date</th>
+            <th>Status</th>
+            <th>Created By</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.order_number }}</td>
+            <td>{{ order.supplier.name }}</td>
+            <td>{{ order.site.name }}</td>
+            <td>{{ order.order_date }}</td>
+            <td>{{ order.get_status_display }}</td>
+            <td>{{ order.created_by.username }}</td>
+            <td>
+                <a href="{% url 'procurement:order_detail' order.id %}?company={{ company.pk }}">Open</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No purchase orders found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

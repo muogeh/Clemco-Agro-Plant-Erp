@@ -1,0 +1,51 @@
+{% extends "procurement/base.html" %}
+
+{% block content %}
+
+<h2>Suppliers</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<p>
+    <a href="{% url 'procurement:order_list' %}?company={{ company.pk }}">Purchase Orders</a>
+    {% if can_record %}
+    |
+    <a href="{% url 'procurement:supplier_create' %}?company={{ company.pk }}">Add Supplier</a>
+    {% endif %}
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Contact Person</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Active</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for supplier in suppliers %}
+        <tr>
+            <td>{{ supplier.name }}</td>
+            <td>{{ supplier.contact_person }}</td>
+            <td>{{ supplier.phone }}</td>
+            <td>{{ supplier.email }}</td>
+            <td>{% if supplier.is_active %}Yes{% else %}No{% endif %}</td>
+            <td>
+                {% if can_record %}
+                <a href="{% url 'procurement:supplier_edit' supplier.id %}?company={{ company.pk }}">Edit</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No suppliers found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

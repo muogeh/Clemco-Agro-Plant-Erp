@@ -1,0 +1,63 @@
+{% extends "procurement/base.html" %}
+
+{% block content %}
+
+<h2>{% if editing %}Edit Purchase Order{% else %}New Purchase Order{% endif %}</h2>
+
+<p><strong>Company:</strong> {{ company.name }}</p>
+
+<p>
+    <strong>Important:</strong>
+    An order is saved as a draft. The head of Procurement must approve it
+    before Quality Control can inspect goods against it.
+    The order number is created automatically.
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+
+    <h3>Products</h3>
+
+    {{ formset.management_form }}
+    {{ formset.non_form_errors }}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for line_form in formset %}
+            <tr>
+                <td>
+                    {{ line_form.id }}
+                    {{ line_form.non_field_errors }}
+                    {{ line_form.product.errors }}
+                    {{ line_form.product }}
+                </td>
+                <td>{{ line_form.quantity.errors }}{{ line_form.quantity }}</td>
+                <td>{{ line_form.unit_price.errors }}{{ line_form.unit_price }}</td>
+                <td>{% if line_form.instance.pk %}{{ line_form.DELETE }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>Fill in up to three product lines at a time. To add more, save, then edit the draft again.</p>
+
+    <button type="submit">Save Purchase Order</button>
+
+    <a href="{% url 'procurement:order_list' %}?company={{ company.pk }}">Cancel</a>
+
+</form>
+
+{% endblock %}

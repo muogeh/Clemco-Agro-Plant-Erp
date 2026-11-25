@@ -101,6 +101,14 @@ def dashboard(request):
                 reverse("weighbridge:ticket_list") + suffix
             )
 
+        if can_open("PROC_LOG"):
+            module_links["procurement"] = (
+                reverse("procurement:order_list") + suffix
+            )
+            module_links["suppliers"] = (
+                reverse("procurement:supplier_list") + suffix
+            )
+
     return render(
         request,
         "core/dashboard.html",

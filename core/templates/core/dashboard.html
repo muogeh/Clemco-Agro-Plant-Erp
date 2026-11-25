@@ -628,7 +628,7 @@
             </a>
             {% endif %}
 
-            <a href="#procurement">
+            <a href="{% if module_links.procurement %}{{ module_links.procurement }}{% else %}#procurement{% endif %}">
                 <span class="nav-icon">🛒</span>
                 Procurement & Logistics
             </a>
@@ -853,7 +853,12 @@
                             purchase orders, deliveries and
                             logistics management.
                         </p>
-                        <span class="module-status">Under development</span>
+                        {% if module_links.procurement %}
+                        <a class="module-link" href="{{ module_links.procurement }}">Purchase Orders</a>
+                        <a class="module-link" href="{{ module_links.suppliers }}">Suppliers</a>
+                        {% else %}
+                        <span class="module-status">Restricted to department staff</span>
+                        {% endif %}
                     </article>
 
                     <article class="department-card" id="production">

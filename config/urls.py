@@ -14,6 +14,7 @@ urlpatterns = [
     path("receiving/", include("receiving.urls")),
     path("quality/", include("quality.urls")),
     path("weighbridge/", include("weighbridge.urls")),
+    path("procurement/", include("procurement.urls")),
 ]
 
 if settings.DEBUG:
