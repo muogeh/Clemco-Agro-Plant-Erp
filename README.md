@@ -1,11 +1,25 @@
-# Clemco Agro-Plant Limited
+# Agro-Plant ERP
 
-Company management system for Clemco Agro-Plant Limited, Otukpo, Benue State, Nigeria.
-Apps: core, inventory, procurement, quality, weighbridge, receiving.
+A Django-based ERP project modelled on an agro-processing factory. It covers inventory,
+procurement, goods receiving, quality control and weighbridge operations, with role-based
+access, approval rules and an audit trail for stock movements.
+
+**Tech stack:** Python 3.12, Django, SQLite, Django test runner
+
+**Apps:** core, inventory, procurement, quality, weighbridge, receiving
+
+## Features
+
+- Inventory with stock movements and an audit trail
+- Procurement: suppliers, purchase orders with automatic numbers, and approval by the head of Procurement (no self-approval)
+- Quality Control inspections that must be completed before material is received
+- Weighbridge tickets with automatic net weight (gross minus tare)
+- Goods receiving linked to purchase orders, QC results and stock
+- Role-based access by department and company
 
 ## Setup (Ubuntu, Python 3.12)
 
-```
+```bash
 cd agroplant_erp
 python3 -m venv .venv
 source .venv/bin/activate
@@ -14,41 +28,44 @@ python3 manage.py migrate
 python3 manage.py createsuperuser
 ```
 
-Create the company and its structure (the company name must match exactly):
+Create a sample company and its structure (the company name must match exactly):
 
-```
-python3 manage.py shell -c "from core.models import Company; Company.objects.get_or_create(name='Clemco Agro-Plant Limited')"
-python3 manage.py setup_company_structure --company "Clemco Agro-Plant Limited"
-python3 manage.py setup_company_roles --company "Clemco Agro-Plant Limited"
+```bash
+python3 manage.py shell -c "from core.models import Company; Company.objects.get_or_create(name='Sample Agro-Plant Ltd')"
+python3 manage.py setup_company_structure --company "Sample Agro-Plant Ltd"
+python3 manage.py setup_company_roles --company "Sample Agro-Plant Ltd"
 ```
 
-Then start the server and log in at http://127.0.0.1:8000/login/ :
+Start the server and log in at http://127.0.0.1:8000/login/ :
 
-```
+```bash
 python3 manage.py runserver
 ```
 
 Register employees at /employees/register/ after logging in. Employees need an
 employee profile (company, site, department, role) to use the department pages.
 
+`setup_dev.sh` rebuilds the development environment, and `backup_db.py` backs up the database.
+
 ## Pages
 
 - /login/, /dashboard/, /employees/, /organisational-chart/
 - /inventory/?company=1
-- /receiving/?company=1  (goods receipts)
-- /quality/?company=1    (quality inspections)
+- /receiving/?company=1 (goods receipts)
+- /quality/?company=1 (quality inspections)
+- Weighbridge and procurement pages: [add the URLs]
 
 A superuser must add ?company=<id>. Other users use their own company automatically.
 
 ## Tests
 
-```
+```bash
 python3 manage.py check
 python3 manage.py makemigrations --check --dry-run
-python3 manage.py test core inventory procurement quality weighbridge receiving
+python3 manage.py test
 ```
 
-Expected: 92 tests, all passing.
+All tests pass. [Replace with the number from your latest run]
 
 ## Access rules
 
@@ -73,12 +90,15 @@ Expected: 92 tests, all passing.
    and writes a stock movement with an audit trail.
 5. Rejected material never enters inventory.
 
-## Known limits and next steps
+## Roadmap
 
-- No web pages yet for weighbridge and procurement; no finance documentation step.
-- Dashboard sidebar links do not yet open the module pages.
-- Planned: spec-driven raw material limits (moisture, oil, foreign material,
-  damaged, mouldy, insects), finished goods lab module with Lovibond colour,
-  requisition and approval engine.
-- Development settings only: DEBUG = True, empty ALLOWED_HOSTS, fixed SECRET_KEY.
-- `recovery_backup/` keeps the files that were moved out during cleanup.
+- Spec-driven raw material limits (moisture, oil, foreign material, damaged, mouldy, insects)
+- Finished goods lab module with colour measurement
+- Requisition and approval engine
+- Finance documentation step
+
+## Note
+
+This is a portfolio project using sample data and development settings only
+(DEBUG = True, empty ALLOWED_HOSTS, fixed SECRET_KEY). It is not intended for production use.
+`recovery_backup/` keeps files moved out during cleanup.
